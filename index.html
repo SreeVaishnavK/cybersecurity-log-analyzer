@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Browser-based cybersecurity log analysis dashboard">
+  <title>Cybersecurity Log Analyzer</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <p class="eyebrow">DEFENSIVE ANALYSIS</p>
+      <h1>Cybersecurity Log Analyzer</h1>
+    </div>
+    <span id="privacyBadge" class="privacy-badge">Local-only processing</span>
+  </header>
+
+  <main>
+    <section class="upload-panel" aria-labelledby="inputHeading">
+      <div class="panel-heading">
+        <div>
+          <p class="section-label">DATA INPUT</p>
+          <h2 id="inputHeading">Add authorized log evidence</h2>
+        </div>
+        <button id="sampleButton" class="button secondary" type="button">Load synthetic sample</button>
+      </div>
+
+      <label class="file-drop" for="fileInput">
+        <input id="fileInput" type="file" accept=".log,.txt,.csv">
+        <span class="upload-icon" aria-hidden="true">↑</span>
+        <strong>Choose a log file</strong>
+        <small>or paste text below</small>
+      </label>
+
+      <textarea id="logInput" rows="10" spellcheck="false" placeholder="Paste Apache/Nginx access logs or authentication records here..."></textarea>
+
+      <div class="actions">
+        <button id="analyzeButton" class="button primary" type="button">Analyze logs</button>
+        <button id="clearButton" class="button secondary" type="button">Clear</button>
+      </div>
+      <p id="statusMessage" class="status" role="status" aria-live="polite"></p>
+    </section>
+
+    <section id="dashboard" class="dashboard" hidden>
+      <div class="metrics">
+        <article><span>Parsed events</span><strong id="eventCount">0</strong></article>
+        <article><span>Unique IPs</span><strong id="ipCount">0</strong></article>
+        <article><span>Findings</span><strong id="findingCount">0</strong></article>
+        <article><span>High severity</span><strong id="highCount">0</strong></article>
+      </div>
+
+      <div class="findings-panel">
+        <div class="panel-heading findings-heading">
+          <div>
+            <p class="section-label">DETECTION RESULTS</p>
+            <h2>Findings</h2>
+          </div>
+          <div class="export-actions">
+            <select id="severityFilter" aria-label="Filter findings by severity">
+              <option value="all">All severities</option>
+              <option value="high">High</option>
+              <option value="medium">Medium</option>
+              <option value="low">Low</option>
+            </select>
+            <button id="jsonExport" class="button secondary" type="button">Export JSON</button>
+            <button id="csvExport" class="button secondary" type="button">Export CSV</button>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Severity</th>
+                <th>Finding</th>
+                <th>Evidence</th>
+                <th>Confidence</th>
+              </tr>
+            </thead>
+            <tbody id="findingsTable"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="event-panel">
+        <div class="panel-heading">
+          <div>
+            <p class="section-label">NORMALIZED EVENTS</p>
+            <h2>Recent log records</h2>
+          </div>
+        </div>
+        <pre id="eventPreview"></pre>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Educational defensive tool. Automated findings require manual verification.
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

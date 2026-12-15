@@ -1,0 +1,15 @@
+# Synthetic authorized training data - no real systems or identities
+2026-12-15T08:00:01Z auth login user=alice ip=203.0.113.10 status=failed reason=password
+2026-12-15T08:00:03Z auth login user=alice ip=203.0.113.10 status=failed reason=password
+2026-12-15T08:00:05Z auth login user=alice ip=203.0.113.10 status=failed reason=password
+2026-12-15T08:00:07Z auth login user=alice ip=203.0.113.10 status=failed reason=password
+2026-12-15T08:00:09Z auth login user=alice ip=203.0.113.10 status=failed reason=password
+2026-12-15T08:00:11Z auth login user=alice ip=203.0.113.10 status=failed reason=password
+203.0.113.20 - - [15/Dec/2026:08:10:10 +0000] "GET /products?id=1%27%20OR%201=1 HTTP/1.1" 500 482 "-" "sqlmap/1.7"
+203.0.113.20 - - [15/Dec/2026:08:10:12 +0000] "GET /products?id=1%27%20UNION%20SELECT HTTP/1.1" 403 220 "-" "sqlmap/1.7"
+203.0.113.30 - - [15/Dec/2026:08:12:01 +0000] "GET /missing HTTP/1.1" 404 180 "-" "Mozilla/5.0"
+203.0.113.30 - - [15/Dec/2026:08:12:03 +0000] "GET /missing HTTP/1.1" 404 180 "-" "Mozilla/5.0"
+203.0.113.30 - - [15/Dec/2026:08:12:05 +0000] "GET /missing HTTP/1.1" 404 180 "-" "Mozilla/5.0"
+203.0.113.30 - - [15/Dec/2026:08:12:07 +0000] "GET /missing HTTP/1.1" 404 180 "-" "Mozilla/5.0"
+203.0.113.30 - - [15/Dec/2026:08:12:09 +0000] "GET /missing HTTP/1.1" 404 180 "-" "Mozilla/5.0"
+203.0.113.30 - - [15/Dec/2026:08:12:11 +0000] "GET /missing HTTP/1.1" 404 180 "-" "Mozilla/5.0"
